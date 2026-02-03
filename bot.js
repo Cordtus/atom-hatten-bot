@@ -2,11 +2,13 @@
 
 import { Telegraf } from "telegraf";
 
+import dotenv from "dotenv";
+dotenv.config();
+
+console.log("BOT_TOKEN present:", Boolean(process.env.BOT_TOKEN));
+console.log("TARGET_CHAT_ID:", process.env.TARGET_CHAT_ID);
+
 // validate environment variables
-// TARGET_CHAT_ID can now be:
-// - a single chat id: "123"
-// - a comma/space separated list: "123,456 789"
-// - "*" to allow any group
 if (!process.env.BOT_TOKEN || !process.env.TARGET_CHAT_ID) {
   console.error("Missing BOT_TOKEN or TARGET_CHAT_ID in environment");
   process.exit(1);
