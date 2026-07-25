@@ -1,6 +1,7 @@
 // bot.js
 
 import { Telegraf } from "telegraf";
+import { getTelegramOptions } from "./telegramConfig.js";
 
 import dotenv from "dotenv";
 dotenv.config();
@@ -8,14 +9,16 @@ dotenv.config();
 console.log("BOT_TOKEN present:", Boolean(process.env.BOT_TOKEN));
 console.log("TARGET_CHAT_ID:", process.env.TARGET_CHAT_ID);
 
+const token = process.env.BOT_TOKEN;
+
 // validate environment variables
-if (!process.env.BOT_TOKEN || !process.env.TARGET_CHAT_ID) {
+if (!token || !process.env.TARGET_CHAT_ID) {
   console.error("Missing BOT_TOKEN or TARGET_CHAT_ID in environment");
   process.exit(1);
 }
 
 // initialize bot with token
-const bot = new Telegraf(process.env.BOT_TOKEN);
+const bot = new Telegraf(token, getTelegramOptions());
 
 // allow multiple groups
 const targetChatIdRaw = String(process.env.TARGET_CHAT_ID).trim();
