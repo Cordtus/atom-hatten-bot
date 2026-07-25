@@ -35,3 +35,23 @@ test('rejects a malformed configured Telegram API root', () => {
     TypeError,
   );
 });
+
+test('rejects an FTP Telegram API root', () => {
+  assert.throws(
+    () =>
+      telegramConfig.getTelegramOptions({
+        TELEGRAM_API_ROOT: 'ftp://tgbotapi.lxd:8081',
+      }),
+    TypeError,
+  );
+});
+
+test('rejects a file Telegram API root', () => {
+  assert.throws(
+    () =>
+      telegramConfig.getTelegramOptions({
+        TELEGRAM_API_ROOT: 'file:///var/lib/telegram-bot-api',
+      }),
+    TypeError,
+  );
+});
