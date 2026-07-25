@@ -29,6 +29,9 @@ jobs:
             exit 1
           fi
 
+      - name: Test
+        run: yarn test
+
       - name: Lint (if present)
         run: |
           if node -e "p=require('./package.json');process.exit(p.scripts&&p.scripts.lint?0:1)"; then
