@@ -7,7 +7,7 @@
   "author": "Cordtus <Cordtus@gmail.com>",
   "license": "MIT",
   "engines": {
-    "node": ">=18"
+    "node": ">=24"
   },
   "dependencies": {
     "dotenv": "^17.2.3",
